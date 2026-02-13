@@ -26,14 +26,14 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 
-# Email service - IMPORTANT:
+# Email service :
 # If you get ImportError: cannot import name 'send_password_reset_email' from 'email_service'
 # Solution:
 # 1. Run:   pip uninstall email-service
 # 2. Rename your file:   mv email_service.py email_utils.py
 # 3. Change import below to:   from email_utils import ...
 # from email_utils import send_password_reset_email, send_welcome_email
-from email_service import send_password_reset_email, send_welcome_email  # ← fix this
+from email_service import send_password_reset_email, send_welcome_email
 
 # ────────────────────────────────────────────────
 # Configuration
@@ -1003,4 +1003,5 @@ def create_default_admin():
     except Exception as e:
         logger.error(f"Failed to create default admin: {e}")
     finally:
+
         db.close()
